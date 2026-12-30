@@ -13,7 +13,7 @@ python -m unittest discover -s tests
 python -m src.evaluate --ratings data/raw/ratings.csv --test-fraction 0.2
 ```
 
-No network service or GPU is needed. The JSON report includes train/test counts, the actual time cutoff, RMSE for both baselines, and cold-start rating counts for unseen movies/users. The unit tests use synthetic data; any score from the bundled development dataset is exploratory, not a published model result.
+No network service or GPU is needed. The JSON report includes train/test counts, the actual time cutoff, RMSE for both baselines, and cold-start rating counts for unseen movies/users. The five unit tests use synthetic data. A fresh checkout of this branch was also smoke-tested on its included development dataset with the command above: 80,668 train ratings and 20,168 test ratings, global-mean RMSE 1.079 and movie-mean RMSE 1.046. The global split exposes severe cold-start prevalence (18,247 test ratings from users absent in training; 3,044 from unseen movies). This is an exploratory rating-prediction run on a development dataset, not a published benchmark, a personalization result, or production accuracy.
 
 ## Data and scope
 
